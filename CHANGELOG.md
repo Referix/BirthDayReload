@@ -23,7 +23,7 @@
 - `/birthday reload` also reloads the Discord settings and the timezone.
 - PlaceholderAPI is optional.
 - `/birthday present open` requires `birthday.present.open`.
-- The JAR is much smaller (about 80 KB instead of 3.6 MB).
+- The JAR is much smaller (about 90 KB instead of 3.6 MB).
 
 ### Added
 - `Present.auto-give` (default `true`).

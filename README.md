@@ -86,4 +86,4 @@ A Minecraft plugin to celebrate players' birthdays with customizable features an
 For assistance, feature requests, or bug reports, please reach out to us on Discord. Bring joy to your server with the Birthday Plugin! 🎉
 
 
-DISCORD: https://discord.gg/eA4YhNQRJM
+DISCORD: https://discord.gg/2dPFvFDRCH

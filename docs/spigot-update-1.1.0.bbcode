@@ -1,0 +1,29 @@
+[B]BirthdayReload 1.1.0[/B] is a big stability update. Updating is recommended for everyone.
+
+[B]Fixed[/B]
+[LIST]
+[*]Players could no longer chat after entering their wishes when Discord was disabled
+[*]Presents are now delivered automatically and every year, not just once
+[*]Breaking a present in a protected region no longer duplicates items
+[*]The plugin failed to start without LuckPerms
+[*]The timezone from the config is now used
+[*]Discord messages no longer block the server
+[*]/birthday present give <player>, /birthday list and /birthday delete now work for the right players, including offline ones for list and delete
+[*]Items that do not fit into the inventory are dropped next to the player
+[/LIST]
+
+[B]Changed[/B]
+[LIST]
+[*]PlaceholderAPI is now optional
+[*]The JAR is about 90 KB instead of 3.6 MB
+[*]New options: Present.auto-give and Present.allow-on-set-day
+[/LIST]
+
+[B]Before you update[/B]
+[LIST]
+[*]The present is now given out automatically (5 diamonds by default). Edit it with /birthday present open or set Present.auto-give to false.
+[*]Check currentDate in config.yml: the default timezone is Europe/Kiev.
+[*]Paper or a fork such as Purpur is required.
+[/LIST]
+
+Birthdays and settings are kept. The source code has moved: [URL='https://github.com/Referix/BirthDayReload']github.com/Referix/BirthDayReload[/URL]

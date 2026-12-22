@@ -1,0 +1,59 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Referix/BirthDayReload/master/assets/header.png[/IMG][/CENTER]
+
+[B]Make every player's birthday a server event.[/B] Players enter their birthday once, and every year the plugin greets them, hands out a present, shows a birthday prefix and tells your Discord.
+
+[B]Paper / Purpur 1.20+ · Java 17+ · No dependencies required[/B]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Referix/BirthDayReload/master/assets/features.png[/IMG][/CENTER]
+
+[LIST]
+[*][B]Presents:[/B] build the present in an in-game menu. On their birthday the player gets a gift block: place it, break it, and out come the items with fireworks.
+[*][B]Fully automatic:[/B] works when a player joins, and at midnight for those already online. One present per year.
+[*][B]Birthday prefix:[/B] show it in chat, tab or scoreboard through PlaceholderAPI. Oraxen and ItemsAdder glyphs are supported.
+[*][B]Wishes:[/B] after setting the date, players write what they would like to get.
+[*][B]Discord:[/B] customizable messages for new birthdays and celebrations.
+[*][B]LuckPerms:[/B] add the player to a group for a limited time, for example VIP for 7 days.
+[*][B]Your format, your timezone:[/B] dates with or without a year, any order, any separator.
+[/LIST]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Referix/BirthDayReload/master/assets/quick-start.png[/IMG][/CENTER]
+
+[LIST=1]
+[*]Put the JAR into [FONT=Courier New]plugins[/FONT] and restart the server.
+[*]Set your timezone in [FONT=Courier New]config.yml[/FONT] ([FONT=Courier New]currentDate[/FONT]) and run [FONT=Courier New]/birthday reload[/FONT].
+[*]Run [FONT=Courier New]/birthday present open[/FONT] and put in the items you want to give. The default is 5 diamonds.
+[/LIST]
+
+Optional: PlaceholderAPI for the prefix, LuckPerms for temporary groups, a Discord bot token for announcements.
+
+[CENTER][IMG]https://raw.githubusercontent.com/Referix/BirthDayReload/master/assets/commands.png[/IMG][/CENTER]
+
+[B]/birthday set <date>[/B] - Set your birthday
+[SIZE=3][COLOR=#808080]birthday.use (everyone)[/COLOR][/SIZE]
+[B]/birthday delete <player>[/B] - Delete a player's birthday
+[SIZE=3][COLOR=#808080]birthday.delete[/COLOR][/SIZE]
+[B]/birthday list[/B] - Show all birthdays
+[SIZE=3][COLOR=#808080]birthday.list[/COLOR][/SIZE]
+[B]/birthday present open[/B] - Edit the present
+[SIZE=3][COLOR=#808080]birthday.present.open[/COLOR][/SIZE]
+[B]/birthday present give <player>[/B] - Give the present to a player
+[SIZE=3][COLOR=#808080]birthday.present.give[/COLOR][/SIZE]
+[B]/birthday present give[/B] - Claim your own present if auto-give is off
+[SIZE=3][COLOR=#808080]birthday.present[/COLOR][/SIZE]
+[B]/birthday reload[/B] - Reload the configuration
+[SIZE=3][COLOR=#808080]birthday.reload[/COLOR][/SIZE]
+
+Everything except [FONT=Courier New]birthday.use[/FONT] is for operators by default.
+
+[CENTER][IMG]https://raw.githubusercontent.com/Referix/BirthDayReload/master/assets/placeholders.png[/IMG][/CENTER]
+
+[B]%birthday_prefix%[/B] - Birthday prefix, empty on other days
+[B]%birthday_date%[/B] - The player's birthday, or [FONT=Courier New]Not set[/FONT]
+[B]%birthday_is_today%[/B] - [FONT=Courier New]Yes[/FONT] / [FONT=Courier New]No[/FONT]
+[B]%birthday_wished%[/B] - Present received this year: [FONT=Courier New]Yes[/FONT] / [FONT=Courier New]No[/FONT]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Referix/BirthDayReload/master/assets/support.png[/IMG][/CENTER]
+
+Found a bug or have an idea? Write to us on [URL='https://discord.gg/2dPFvFDRCH']Discord[/URL] or open an issue on [URL='https://github.com/Referix/BirthDayReload/issues']GitHub[/URL].
+
+This plugin uses [URL='https://bstats.org']bStats[/URL] to collect anonymous usage statistics. You can turn it off in [FONT=Courier New]plugins/bStats/config.yml[/FONT].
