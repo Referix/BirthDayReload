@@ -1,0 +1,89 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'org.referix'
+version = '1.1.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "papermc-repo"
+        url = "https://repo.papermc.io/repository/maven-public/"
+    }
+    maven {
+        name = "sonatype"
+        url = "https://oss.sonatype.org/content/groups/public/"
+    }
+    maven {
+        name = "mojang"
+        url = "https://libraries.minecraft.net/"
+    }
+    maven {
+        url = 'https://repo.extendedclip.com/content/repositories/placeholderapi/'
+    }
+    maven { url 'https://repo.luckperms.net/' }
+}
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT"
+    implementation 'org.bstats:bstats-bukkit:3.1.0'
+    compileOnly 'net.luckperms:api:5.4'
+    compileOnly 'me.clip:placeholderapi:2.11.6'
+
+    // SQLite та Gson уже є в Paper
+    testImplementation 'org.xerial:sqlite-jdbc:3.45.1.0'
+    testImplementation 'com.github.seeseemelk:MockBukkit-v1.20:3.93.2'
+    testImplementation 'net.luckperms:api:5.4'
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def targetJavaVersion = 17
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    sourceCompatibility = javaVersion
+    targetCompatibility = javaVersion
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+compileJava.options.release.set(targetJavaVersion)
+// MockBukkit побудований на Paper 1.20.6, тому тести потребують Java 21 (сам плагін — Java 17)
+compileTestJava.options.release.set(21)
+
+test {
+    useJUnitPlatform()
+    // Перевірка bStats розрахована на готовий JAR з перенесеними пакетами
+    systemProperty 'bstats.relocatecheck', 'false'
+}
+
+processResources {
+    def props = [version: version]
+    inputs.properties props
+    filteringCharset 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand props
+    }
+}
+
+// ShadowJar конфігурація
+shadowJar {
+    archiveBaseName.set('BirthdayReload') // Версія береться з version
+    archiveClassifier.set('') // Без класифікатора
+
+    // Переносим все зависимости в пространство имен org.referix.libs
+    relocate 'org.bstats', 'org.referix.libs.bstats'
+}
+
+
+// Звичайний JAR без бібліотек не потрібен: на Windows його ім'я збігається з іменем shadowJar
+jar.enabled = false
+
+build.dependsOn shadowJar

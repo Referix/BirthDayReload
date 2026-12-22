@@ -1,0 +1,35 @@
+name: BirthDayReload
+version: '${version}'
+main: org.referix.birthDayReload.BirthDayReload
+api-version: '1.20'
+softdepend:
+  - PlaceholderAPI
+  - LuckPerms
+commands:
+  birthday:
+    description: Manage birthdays.
+    usage: /<command> [set|delete|list|present|reload|help]
+    permission: birthday.use
+    permission-message: You don't have permission to use this command.
+permissions:
+  birthday.use:
+    description: Allow use of the /birthday command
+    default: true
+  birthday.reload:
+    description: reload plugin
+    default: op
+  birthday.delete:
+    description: Allow deletion of birthday data
+    default: op
+  birthday.list:
+    description: Allow listing all birthday data
+    default: op
+  birthday.present:
+    description: Allow claiming your own birthday present with a command
+    default: op
+  birthday.present.open:
+    description: Allow adding items to the birthday present
+    default: op
+  birthday.present.give:
+    description: Allow giving the birthday present to a player
+    default: op
